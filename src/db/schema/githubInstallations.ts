@@ -47,7 +47,10 @@ export const githubInstallations = pgTable(
         suspendedByProfileUrl: text('suspended_by_profile_url'),
 
         createdAt: timestamp("created_at", {withTimezone: true,}).defaultNow().notNull(),
-        updatedAt: timestamp("updated_at", {withTimezone: true,}).defaultNow().notNull(),
+        updatedAt: timestamp("updated_at", {withTimezone: true,})
+        .defaultNow()
+        .$onUpdate(()=>new Date())
+        .notNull(),
     },
     (table) => [
         uniqueIndex("github_installation_id_idx").on(table.githubInstallationId,),

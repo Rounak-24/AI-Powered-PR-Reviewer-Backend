@@ -67,7 +67,10 @@ export const pullRequests = pgTable(
         githubUpdatedAt: timestamp("github_updated_at", {withTimezone: true,}).notNull(),
 
         createdAt: timestamp("created_at", {withTimezone: true,}).defaultNow().notNull(),
-        updatedAt: timestamp("updated_at", {withTimezone: true,}).defaultNow().notNull(),
+        updatedAt: timestamp("updated_at", {withTimezone: true,})
+        .defaultNow()
+        .$onUpdate(()=>new Date())
+        .notNull(),
     },
     (table) => [
         uniqueIndex("app_installation_id_idx").on(table.appInstallationId,),
