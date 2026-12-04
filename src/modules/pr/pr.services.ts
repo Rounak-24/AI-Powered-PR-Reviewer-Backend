@@ -154,7 +154,7 @@ export const getPRById = async (prId:string)=>{
     const cached = await redis.get(`pr:${prId}`)
     if(cached) return JSON.parse(cached) as IPullRequestData
 
-    console.log(`Searching from DB....`)
+    console.log(`Searching PR data in DB....`)
 
     const inDB = await db
     .select({

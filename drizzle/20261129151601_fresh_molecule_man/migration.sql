@@ -1,0 +1,2 @@
+ALTER TABLE "reviews" ADD COLUMN "pull_request_id" uuid NOT NULL;--> statement-breakpoint
+ALTER TABLE "reviews" ADD CONSTRAINT "reviews_pull_request_id_pull_requests_id_fkey" FOREIGN KEY ("pull_request_id") REFERENCES "pull_requests"("id") ON DELETE CASCADE;

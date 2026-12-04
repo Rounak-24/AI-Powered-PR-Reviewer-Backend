@@ -1,0 +1,90 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "3d65548f-fe87-4990-83e9-f1d9ff085669",
+  "prevIds": [
+    "0bd614e3-55a6-476b-8d95-cef3dc87725f"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "reviews",
+        "pull_request_id"
+      ],
+      "writes": [
+        "s|col|public.reviews.pull_request_id",
+        "n|col|public.reviews.pull_request_id",
+        "e|col|public.reviews.pull_request_id"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reviews"
+      ],
+      "writes": [
+        "s|fk|public.reviews.reviews_pull_request_id_pull_requests_id_fkey",
+        "n|fk|public.reviews.reviews_pull_request_id_pull_requests_id_fkey",
+        "e|fk|public.reviews.reviews_pull_request_id_pull_requests_id_fkey",
+        "n|con|public.reviews.reviews_pull_request_id_pull_requests_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|tbl|public.pull_requests",
+        "n|sch|public",
+        "n|col|public.reviews.pull_request_id",
+        "n|col|public.pull_requests.id",
+        "e|uniqueness|public.pull_requests.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews",
+        "name": "pull_request_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews",
+        "name": "reviews_pull_request_id_pull_requests_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "pull_request_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "pull_requests",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    }
+  ]
+}
