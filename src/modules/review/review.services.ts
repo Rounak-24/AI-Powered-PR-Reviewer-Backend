@@ -60,7 +60,8 @@ export const getReview = async (prId:string)=>{
 
 
 export const saveReview = async (prId:string)=>{
-    const review:Review = JSON.parse( await redis.get(`pr:${prId}`) as string )
+    const review:Review = JSON.parse( await redis.get(`pr_review:${prId}`) as string )
+
     await db.insert(reviews).values({
         pullRequestId: prId,
         summary: review.summary,
