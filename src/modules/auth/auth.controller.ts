@@ -7,6 +7,7 @@ dotenv.config()
 
 import { 
     createNewUser, 
+    delSession, 
     findUserByGithubId,
     getGithubProfile, 
     oAuthExchange, 
@@ -47,7 +48,15 @@ export const githubCallbackHandler = asyncHandler(async (req:Request, res:Respon
     }
 
     const token = await saveSession(exists.userId)
-    res.json(new ApiResponse(200, {user:exists, token}, 'Logged in successfully'))
+    // res.json(new ApiResponse(200, {user:exists, token}, 'Logged in successfully'))
+    res.redirect(`http://localhost:3001/profile?token=${token}user=${exists.userId}`)
 
     await saveGithubToekns(exists.userId,access_token,refresh_token,expires_in)
+})
+
+export const logoutHandler = asyncHandler(async (req:Request, res:Response)=>{
+    const sessionToken = req.headers.authorization || req.cookies?.authorization
+    await delSession(sessionToken as string)
+
+    return res.json(new ApiResponse(200,null,'User loged out successfully....'))
 })
