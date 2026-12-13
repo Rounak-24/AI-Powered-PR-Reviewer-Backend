@@ -49,7 +49,7 @@ export const githubCallbackHandler = asyncHandler(async (req:Request, res:Respon
 
     const token = await saveSession(exists.userId)
     // res.json(new ApiResponse(200, {user:exists, token}, 'Logged in successfully'))
-    res.redirect(`http://localhost:3001/profile?token=${token}user=${exists.userId}`)
+    res.redirect(`http://localhost:3001/profile?token=${token}&user=${exists.userId}`)
 
     await saveGithubToekns(exists.userId,access_token,refresh_token,expires_in)
 })
