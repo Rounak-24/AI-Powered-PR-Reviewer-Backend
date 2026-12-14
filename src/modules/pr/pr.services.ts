@@ -190,3 +190,31 @@ export const getPRById = async (prId:string)=>{
         targetBranch: data.targetBranch
     } as IPullRequestData
 }
+
+export const getFileChangesByPrId = async (prId:string)=>{
+    const cached = await redis.get(`pr:${prId}`)
+
+    const fileChnages = (JSON.parse(cached as string) as IPullRequestData).fileChanges || 
+                        (await db
+                            .select({ fileChanges: pullRequests.changedFileContent })
+                            .from(pullRequests)
+                            .where(eq(pullRequests.id,prId))
+                        )[0]?.fileChanges
+
+    if(!fileChnages) throw new Error(`file_changes for pr:${prId} not found in DB....`)
+
+    return fileChnages.map((f) => ({ 
+        name: f.filename, 
+        status: f.status, 
+        additions: f.additions, 
+        deletions: f.deletions, 
+        hasPatch: f.patch })
+    )
+}
+
+export const getDiffByPrId = async (prId:string, file:string)=>{
+    const fileChanges = await getFileChangesByPrId(prId)
+    return fileChanges.map((f)=>{
+        if (f.name===file) return f.hasPatch
+    })
+}

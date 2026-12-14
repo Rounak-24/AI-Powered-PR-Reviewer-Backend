@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const FindingSchema = z.object({
+export const LLMFindingSchema = z.object({
     file: z.string(),
     line: z.number(),
     endLine: z.number().nullable(),
@@ -12,18 +12,18 @@ export const FindingSchema = z.object({
     confidence: z.enum(["low", "medium", "high"]),
     message: z.string(),
     suggestion: z.string().nullable(),
-    // status: z.enum(["open", "resolved", "dismissed"]),
+    status: z.enum(["open", "resolved", "dismissed"]),
 })
 
 
-export const ReviewSchema = z.object({
+export const LLMReviewSchema = z.object({
     summary: z.object({
         description: z.string(),
         changeType: z.enum(["feature", "bugfix", "refactor", "docs", "test", "chore", "mixed"]),
         riskLevel: z.enum(["low", "medium", "high"]),
         filesTouched: z.array(z.string()),
     }),
-    findings: z.array(FindingSchema),
+    findings: z.array(LLMFindingSchema),
     breakingChanges: z.array(z.string()),
     prHygiene: z
         .object({
@@ -38,5 +38,11 @@ export const ReviewSchema = z.object({
     }),
 })
 
+const FindingSchema = LLMFindingSchema.extend({
+    id: z.uuid().default(()=>crypto.randomUUID())
+})
+
+export const ReviewSchema = LLMReviewSchema.extend({ findings:z.array(FindingSchema) })
 
 export type Review = z.infer<typeof ReviewSchema>
+export type Finding = z.infer<typeof FindingSchema>

@@ -79,7 +79,8 @@ export const getInstallation = async (userId:string)=>{
         repoSelection: githubInstallations.repositorySelection,
         permissions: githubInstallations.permissions,
         accountType: githubInstallations.accountType,
-        status: githubInstallations.status
+        status: githubInstallations.status,
+        url: githubInstallations.githubInstallationHTMLUrl
     })
     .from(githubInstallations)
     .where(eq(githubInstallations.installedByUserId, userId))

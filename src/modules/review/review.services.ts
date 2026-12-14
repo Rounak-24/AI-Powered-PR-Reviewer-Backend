@@ -8,7 +8,7 @@ import { redis } from "../../config/redis.js";
 import type { Review } from "../../agents/reviewer_agent/utils/output_schema.js";
 
 
-export const getAgentReview = async (data:IPullRequestData, userId:string)=>{
+export const generateAgentReview = async (data:IPullRequestData, userId:string)=>{
 
     const initialState:StateObject = {
         metadata:{
@@ -43,7 +43,7 @@ export const reviewInCache = async (prId:string)=>{
     return JSON.parse(await redis.get(`pr_review:${prId}`) as string) as Review
 }
 
-export const getReview = async (prId:string)=>{
+export const reviewInDB = async (prId:string)=>{
     console.log(`Searching pr:${prId} review data in DB....`)
     return (await db
     .select({
@@ -56,6 +56,10 @@ export const getReview = async (prId:string)=>{
     })
     .from(reviews)
     .where(eq(reviews.pullRequestId, prId)))[0]
+}
+
+export const getReviewByPrId = async (prId:string)=>{
+    return await reviewInCache(prId) || await reviewInDB(prId)
 }
 
 

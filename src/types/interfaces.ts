@@ -75,6 +75,9 @@ export interface IFileChange{
     changes: number
     patch: string
     prev_filename: string
+
+    additions: number
+    deletions: number
 }
 
 export interface IPullRequestData {

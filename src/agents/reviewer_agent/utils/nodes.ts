@@ -1,7 +1,7 @@
 import type { GraphNode } from "@langchain/langgraph";
 import { ReviewAgentState } from "./state.js";
-import { openai } from "../llm/openai_llm.js";
-import { ReviewSchema } from "./output_schema.js";
+import { openai } from "../../llm/openai_llm.js";
+import { LLMReviewSchema } from "./output_schema.js";
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 import { systemPrompt } from "../prompts/review_prompt.js";
 import { traceable } from 'langsmith/traceable'
@@ -21,7 +21,7 @@ const _reviewNode: GraphNode<typeof ReviewAgentState> = async (state)=>{
         new HumanMessage(input)
     ]
 
-    const review = await openai.withStructuredOutput(ReviewSchema).invoke(messages)
+    const review = await openai.withStructuredOutput(LLMReviewSchema).invoke(messages)
 
     return { review }
 }
