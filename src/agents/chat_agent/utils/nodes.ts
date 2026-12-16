@@ -4,15 +4,14 @@ import type { GraphNode } from "@langchain/langgraph";
 import { ChatState } from "./state.js";
 import { traceable } from "langsmith/traceable";
 import { openai } from "../../llm/openai_llm.js";
-import { HumanMessage, RemoveMessage, SystemMessage } from "@langchain/core/messages";
+import { RemoveMessage, SystemMessage } from "@langchain/core/messages";
 import { buildChatPromot } from "../prompts/chat_prompt.js";
 
 
 export const toolNode = new ToolNode(tools)
 
 const _chatNode:GraphNode<typeof ChatState> = async (state)=>{
-    const systemPrompt = buildChatPromot(state.prDataStr, state.reviewDataStr)
-    state.messages.push(new HumanMessage(state.input))
+    const systemPrompt = buildChatPromot(state.reviewContext)
 
     const response = await openai.bindTools(tools).invoke([
         new SystemMessage(systemPrompt),
